@@ -1,0 +1,35 @@
+<div class="mt-16 flex justify-center items-center gap-2">
+    {% if page.has_previous %}
+    <a href="?page={{ page.previous_page_number }}"
+            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-500 hover:border-primary-500 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled>
+        <i class="fas fa-chevron-left text-sm"></i>
+    </a>
+    {% endif %}
+
+    {% for page_number in page.paginator.page_range %}
+    {% if page.number == page_number %}
+    <a class="w-10 h-10 rounded-xl bg-primary-500 text-white font-bold shadow-lg shadow-primary-500/30 flex items-center justify-center transition hover:-translate-y-0.5"
+            aria-current="page">
+        {{ page_number }}
+    </a>
+    {% elif page.number|add:-3 < page_number and page.number|add:3 > page_number %}
+        <a href="?page={{ page_number }}"
+            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-500 hover:border-primary-500 transition font-medium hover:-translate-y-0.5">
+        {{ page_number }}
+    </a>
+    {% endif %}
+    {% endfor %}
+
+<!--    <span class="text-gray-500 flex items-end justify-center w-6 pb-2">...</span>-->
+<!--    <a href=""-->
+<!--            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-500 hover:border-primary-500 transition font-medium hover:-translate-y-0.5">-->
+<!--        8-->
+<!--    </a>-->
+    {% if page.has_next %}
+    <a href="?page={{ page.next_page_number }}"
+            class="w-10 h-10 rounded-xl glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-primary-500 hover:border-primary-500 transition hover:-translate-y-0.5">
+        <i class="fas fa-chevron-right text-sm"></i>
+    </a>
+    {% endif %}
+</div>
